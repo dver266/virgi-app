@@ -1,0 +1,57 @@
+.pipa-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pipa-action { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-height: 190px; text-align: left; background: #fff; border: 1px solid #e8e1db; border-radius: 22px; box-shadow: 0 5px 24px #533b2910; padding: 25px; color: #403632; }
+.pipa-action:hover { border-color: #b88d96; background: #fdfcfb; }
+.pipa-action-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: #f4e8e9; color: #98616c; font-size: 30px; line-height: 1; }
+.pipa-action-icon.calendar { background: #e1eee3; color: #376849; }
+.pipa-action-icon.stats { background: #eae6f2; color: #685684; }
+.pipa-action-copy { display: grid; gap: 7px; }
+.pipa-action-copy strong { font-size: 20px; letter-spacing: -.5px; }
+.pipa-action-copy > span { font-size: 13px; color: #81766f; line-height: 1.5; }
+.pipa-chevron { position: absolute; top: 28px; right: 24px; color: #98616c; font-size: 25px; }
+.pipa-back { padding: 0 0 14px; font-size: 14px; }
+.pipa-error { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #fae9ec; color: #994252; font-size: 13px; margin-bottom: 14px; }
+.work-form-card { max-width: 485px; padding: 28px; }
+.work-form-heading { margin-bottom: 24px; }
+.work-form-heading h2 { font-size: 25px; }
+.work-form { display: grid; gap: 10px; }
+.work-form label { display: block; font-size: 13px; font-weight: 650; color: #655b55; margin-bottom: 4px; }
+.work-form input { width: 100%; min-width: 0; padding: 13px 12px; border: 1px solid #e1d8d2; border-radius: 11px; color: #514740; background: #fdfcfb; }
+.duration-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-block: 8px; }
+.work-form .primary-button { padding: 13px; }
+.work-success { color: #376849; background: #e1eee3; border-radius: 9px; padding: 12px; font-size: 13px; }
+.work-day-duration { font-size: clamp(11px, 1.4vw, 18px); font-weight: 700; line-height: 1.2; text-align: center; }
+.work-detail-duration { display: block; margin-top: 21px; font-size: 28px; color: #376849; letter-spacing: -.7px; }
+.work-day-detail .primary-button { width: 100%; margin-top: 21px; }
+.work-statistics { max-width: 900px; }
+.work-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.work-stat { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 112px; padding: 16px; border-radius: 14px; background: #f7f5f2; }
+.work-stat.primary-stat { color: #376849; background: #e1eee3; }
+.work-stat span { font-size: 12px; color: #655b55; }
+.work-stat strong { font-size: clamp(19px, 2.4vw, 29px); letter-spacing: -.6px; }
+.work-weekly { padding-top: 30px; }
+.work-weekly h2 { font-size: 19px; }
+.work-bars { display: grid; gap: 17px; margin-top: 20px; }
+.work-bar-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) minmax(75px, auto); align-items: center; gap: 12px; font-size: 12px; }
+.work-bar-label { color: #81766f; }
+.work-bar-row strong { text-align: right; }
+.work-bar-track { height: 12px; background: #efefee; border-radius: 10px; overflow: hidden; }
+.work-bar-fill { height: 100%; background: #8eb69a; border-radius: inherit; }
+@media (max-width: 750px) {
+  .pipa-menu { grid-template-columns: 1fr; gap: 12px; }
+  .pipa-action { min-height: 0; flex-direction: row; align-items: center; gap: 15px; padding: 20px 46px 20px 20px; border-radius: 17px; }
+  .pipa-action-icon { flex-shrink: 0; }
+  .pipa-chevron { top: 50%; transform: translateY(-50%); right: 17px; }
+  .pipa-action-copy strong { font-size: 18px; }
+  .work-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .work-form-card { padding: 20px; }
+  .work-day-duration { font-size: 10px; padding-inline: 1px; overflow-wrap: anywhere; }
+  .work-stat-grid { gap: 8px; }
+  .work-stat { min-height: 100px; padding: 13px; }
+  .work-bar-row { grid-template-columns: 65px minmax(0, 1fr) minmax(65px, auto); gap: 7px; font-size: 11px; }
+}
+.work-duration-preview { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; background: #e1eee3; color: #376849; padding: 13px 15px; border-radius: 11px; font-size: 13px; }
+.work-duration-preview strong { font-size: 19px; }
+.work-duration-preview small { grid-column: 1 / -1; color: #526e59; }
+.work-shift-range { margin-top: 12px; color: #655b55; font-size: 14px; font-variant-numeric: tabular-nums; }

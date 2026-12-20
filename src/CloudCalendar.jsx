@@ -67,5 +67,5 @@ export default function CloudCalendar({ user, onSignOut }) {
 
   if (!pills) return <main className="auth-page"><section className="auth-card"><p role="status">{error || 'Cargando tu calendario…'}</p>{error && <button className="primary-button" onClick={() => setReload((value) => value + 1)}>Reintentar</button>}<button className="text-button" onClick={onSignOut}>Cerrar sesión</button></section></main>
 
-  return <Calendar pills={pills} saveRecord={saveRecord} saveStart={saveStart} saving={saving} storageError={error} onSignOut={onSignOut} />
+  return <Calendar userId={user.id} pills={pills} saveRecord={saveRecord} saveStart={saveStart} saving={saving} storageError={error} onSignOut={onSignOut} />
 }

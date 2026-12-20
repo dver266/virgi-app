@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { cycleDay, dateKey, dayStatus, fromDateKey, monthDays } from './calendar'
+import Pipa from './Pipa'
 import './App.css'
 
 const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 const monthFormat = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' })
 const dayFormat = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
 
-function Calendar({ pills, saveRecord, saveStart, saving, storageError, onSignOut }) {
+function Calendar({ userId, pills, saveRecord, saveStart, saving, storageError, onSignOut }) {
   const [tab, setTab] = useState('Pastillas')
   const [today, setToday] = useState(() => dateKey(new Date()))
   const [month, setMonth] = useState(() => fromDateKey(today))
@@ -62,7 +63,7 @@ function Calendar({ pills, saveRecord, saveStart, saving, storageError, onSignOu
         <div className="page-heading">
           <div>
             <h1>{tab === 'Pastillas' ? 'Mis pastillas' : 'Pipa'}</h1>
-            <p>{tab === 'Pastillas' ? 'Tu calendario de cada día.' : 'Tu calendario de trabajo.'}</p>
+            <p>{tab === 'Pastillas' ? 'Tu calendario de cada día.' : 'Registra y consulta tus horas.'}</p>
           </div>
           {tab === 'Pastillas' && currentCycleDay && <div className="cycle-badge"><span>Hoy · día </span><strong>{currentCycleDay}</strong><span> / 28</span></div>}
         </div>
@@ -133,7 +134,7 @@ function Calendar({ pills, saveRecord, saveStart, saving, storageError, onSignOu
               {storageError && <p role="alert" className="storage-error">{storageError}</p>}
             </aside>
           </div>
-        ) : <section className="placeholder-card"><h2>Calendario de Pipa</h2><p>Próximamente podrás registrar tus horas de trabajo.</p></section>}
+        ) : <Pipa userId={userId} today={today} />}
       </main>
     </div>
   )
