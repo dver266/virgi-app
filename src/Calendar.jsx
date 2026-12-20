@@ -47,7 +47,7 @@ function Calendar({ userId, pills, saveRecord, saveStart, saving, storageError, 
   return (
     <div className="app-shell">
       <header className="app-header">
-        <a className="brand" href="/" aria-label="Virgi, inicio">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Virgi, inicio">
           <span className="brand-mark" aria-hidden="true">♡</span>
           <span>virgi<span className="brand-dot">.</span></span>
         </a>
